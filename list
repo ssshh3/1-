@@ -1,0 +1,163 @@
+using System;
+
+public class Node
+{
+    public int Data { get; set; }
+    public Node Next { get; set; }
+
+    public Node(int data)
+    {
+        Data = data;
+        Next = null;
+    }
+}
+
+public class LinkedList
+{
+    private Node head;
+
+    // инициализация пустого списка
+    public LinkedList()
+    {
+        head = null;
+    }
+
+    // добавление элемента в конец списка
+    public void Append(int data)
+    {
+        Node newNode = new Node(data);
+
+        if (head == null)
+        {
+            head = newNode;
+            return;
+        }
+
+        Node current = head;
+        while (current.Next != null)
+        {
+            current = current.Next;
+        }
+
+        current.Next = newNode;
+    }
+
+    // добавление элемента в начало списка
+    public void Prepend(int data)
+    {
+        Node newNode = new Node(data);
+        newNode.Next = head;
+        head = newNode;
+    }
+
+    // удаление первого узла с указанным значением
+    public void DeleteWithValue(int data)
+    {
+        if (head == null) return;
+
+        if (head.Data == data)
+        {
+            head = head.Next;
+            return;
+        }
+
+        Node current = head;
+        while (current.Next != null)
+        {
+            if (current.Next.Data == data)
+            {
+                current.Next = current.Next.Next;
+                return;
+            }
+            current = current.Next;
+        }
+    }
+
+    // поиск узла по значению (возвращает True/False)
+    public bool Find(int data)
+    {
+        Node current = head;
+        while (current != null)
+        {
+            if (current.Data == data)
+            {
+                return true;
+            }
+            current = current.Next;
+        }
+        return false;
+    }
+
+    // альтернативная версия, возвращающая найденный узел
+    public Node FindNode(int data)
+    {
+        Node current = head;
+        while (current != null)
+        {
+            if (current.Data == data)
+            {
+                return current;
+            }
+            current = current.Next;
+        }
+        return null;
+    }
+
+    // вывод всех элементов списка для отладки
+    public void PrintList()
+    {
+        Node current = head;
+        Console.Write("Список: ");
+        while (current != null)
+        {
+            Console.Write(current.Data + " -> ");
+            current = current.Next;
+        }
+        Console.WriteLine("null");
+    }
+}
+
+// пример использования
+public class Program
+{
+    public static void Main()
+    {
+        LinkedList list = new LinkedList();
+
+        // Добавление элементов
+        list.Append(10);
+        list.Append(20);
+        list.Append(30);
+        list.Prepend(5);
+
+        // Вывод списка
+        list.PrintList(); // Список: 5 -> 10 -> 20 -> 30 -> null
+
+        // Поиск элементов
+        Console.WriteLine("Найден 20: " + list.Find(20)); // True
+        Console.WriteLine("Найден 25: " + list.Find(25)); // False
+
+        // Поиск узла
+        Node foundNode = list.FindNode(20);
+        if (foundNode != null)
+        {
+            Console.WriteLine("Найден узел со значением: " + foundNode.Data);
+            Console.WriteLine("Следующий элемент: " + (foundNode.Next != null ? foundNode.Next.Data.ToString() : "null"));
+        }
+        else
+        {
+            Console.WriteLine("Узел не найден");
+        }
+
+        Node notFoundNode = list.FindNode(25);
+        Console.WriteLine("Поиск несуществующего узла: " + (notFoundNode == null ? "null" : notFoundNode.Data.ToString()));
+
+        // Удаление элемента
+        list.DeleteWithValue(20);
+        list.PrintList(); // Список: 5 -> 10 -> 30 -> null
+
+        // Удаление первого элемента
+        list.DeleteWithValue(5);
+        list.PrintList(); // Список: 10 -> 30 -> null
+    }
+}
